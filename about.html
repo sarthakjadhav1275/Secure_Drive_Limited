@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>About Us | Secure Drive Telematics</title>
+  
+  <!-- Tailwind CSS & Plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  
+  <!-- Leaflet Map CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#0054cd",
+            "on-primary-container": "#7189b8",
+            "primary-fixed-dim": "#aec7fa",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#001b3f",
+            "on-background": "#191c1d",
+            "on-tertiary-fixed": "#001f2a",
+            "on-tertiary-fixed-variant": "#004d65",
+            "inverse-primary": "#aec7fa",
+            "surface-container": "#edeeef",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#bee9ff",
+            "surface-tint": "#465e8b",
+            "tertiary-fixed-dim": "#8ad0f1",
+            "primary-fixed": "#d7e2ff",
+            "on-surface-variant": "#44474f",
+            "on-secondary-fixed-variant": "#0040a1",
+            "primary-container": "#00204a",
+            "surface-container-low": "#f3f4f5",
+            "outline-variant": "#c4c6d0",
+            "status-alert": "#EF4444",
+            "road-navy": "#001B3D",
+            "on-secondary-fixed": "#001847",
+            "surface": "#f8f9fa",
+            "secondary-fixed-dim": "#b2c5ff",
+            "status-warning": "#F59E0B",
+            "inverse-surface": "#2e3132",
+            "tertiary-container": "#002532",
+            "outline": "#747780",
+            "primary": "#000a1f",
+            "on-tertiary-container": "#4991b0",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f8f9fa",
+            "tertiary": "#000d13",
+            "on-secondary-container": "#fefcff",
+            "secondary-container": "#316ee9",
+            "error-container": "#ffdad6",
+            "surface-container-highest": "#e1e3e4",
+            "surface-variant": "#e1e3e4",
+            "on-surface": "#191c1d",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#f0f1f2",
+            "on-primary-fixed-variant": "#2e4772",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-dim": "#d9dadb",
+            "surface-container-high": "#e7e8e9",
+            "background": "#f8f9fa",
+            "secondary-fixed": "#dae2ff",
+            "status-safe": "#10B981"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin-mobile": "16px",
+            "unit": "8px",
+            "container-max": "1280px",
+            "margin-desktop": "48px",
+            "gutter": "24px"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+  
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .hero-gradient {
+      background: linear-gradient(to bottom, rgba(0, 27, 61, 0.4) 0%, rgba(0, 27, 61, 0.8) 100%);
+    }
+    /* Page Specific Custom CSS Styles */
+    
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .zebra-stripe:nth-child(even) {
+            background-color: rgba(0, 32, 74, 0.02);
+        }
+        .transition-bezier {
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    
+
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary/30 min-h-screen flex flex-col">
+
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 border-b border-outline-variant bg-surface/90 backdrop-blur-md shadow-sm transition-all duration-200 py-0">
+  <div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto">
+    <a href="index.html" class="flex items-center gap-4 hover:opacity-90 transition-opacity">
+      <img alt="Secure Drive Private Limited Logo" class="h-12 object-contain" src="logo_transparent.png">
+      <span class="text-headline-md font-headline-md font-bold text-road-navy hidden lg:block">Secure Drive</span>
+    </a>
+    
+    <div class="hidden md:flex gap-8 items-center h-full">
+      <a class="nav-link-home text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md" href="index.html">Home</a>
+      
+      <!-- Solutions Hover Dropdown -->
+      <div class="relative group h-full flex items-center">
+        <button class="nav-link-solutions flex items-center gap-1 text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md focus:outline-none">
+          Solutions <span class="material-symbols-outlined text-[16px] group-hover:rotate-180 transition-transform">keyboard_arrow_down</span>
+        </button>
+        <div class="absolute left-1/2 -translate-x-1/2 top-[76px] w-48 rounded-xl bg-white border border-outline-variant shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-1 divide-y divide-outline-variant/30">
+          <a href="truck.html" class="block px-4 py-2.5 text-center text-body-md text-on-surface hover:bg-surface-container-low hover:text-secondary transition-colors font-medium">Truck</a>
+          <a href="taxi.html" class="block px-4 py-2.5 text-center text-body-md text-on-surface hover:bg-surface-container-low hover:text-secondary transition-colors font-medium">Taxi</a>
+          <a href="bus.html" class="block px-4 py-2.5 text-center text-body-md text-on-surface hover:bg-surface-container-low hover:text-secondary transition-colors font-medium">Bus</a>
+        </div>
+      </div>
+      
+      <a class="nav-link-ai text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md" href="ai.html">AI Technology</a>
+      <a class="nav-link-about text-secondary border-b-2 border-secondary pb-1 font-semibold font-body-md text-body-md" href="about.html">About Us</a>
+      <a class="nav-link-contact text-on-surface-variant hover:text-secondary transition-colors font-body-md text-body-md" href="contact.html">Contact Us</a>
+    </div>
+    
+    <div class="flex items-center gap-6">
+      <a href="contact.html" class="hidden sm:inline-block bg-secondary text-white px-5 py-2.5 rounded-lg font-body-md font-semibold hover:bg-secondary/90 transition-colors shadow-sm hover:shadow">
+        Get a Quote
+      </a>
+      <button class="md:hidden flex items-center" id="mobile-menu-toggle" aria-label="Toggle Menu">
+        <span class="material-symbols-outlined text-[28px]">menu</span>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Mobile Menu -->
+  <div class="md:hidden border-t border-outline-variant bg-white px-margin-mobile py-4 shadow-lg hidden" id="mobile-menu">
+    <div class="flex flex-col gap-2 max-w-container-max mx-auto">
+      <a class="mobile-nav-link-home rounded-lg px-4 py-3 text-on-surface-variant hover:bg-surface-container-low" href="index.html">Home</a>
+      
+      <div class="border-t border-outline-variant/30 my-1"></div>
+      <div class="px-4 py-2 text-label-sm text-outline uppercase tracking-wider">Solutions</div>
+      <a class="mobile-nav-link-truck rounded-lg px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-low block" href="truck.html">Truck</a>
+      <a class="mobile-nav-link-taxi rounded-lg px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-low block" href="taxi.html">Taxi</a>
+      <a class="mobile-nav-link-bus rounded-lg px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-low block" href="bus.html">Bus</a>
+      <div class="border-t border-outline-variant/30 my-1"></div>
+      
+      <a class="mobile-nav-link-ai rounded-lg px-4 py-3 text-on-surface-variant hover:bg-surface-container-low" href="ai.html">AI Technology</a>
+      <a class="mobile-nav-link-about rounded-lg px-4 py-3 text-on-surface-variant hover:bg-surface-container-low" href="about.html">About Us</a>
+      <a class="mobile-nav-link-contact rounded-lg px-4 py-3 text-on-surface-variant hover:bg-surface-container-low" href="contact.html">Contact Us</a>
+      
+      <a class="mt-3 block text-center bg-secondary text-white px-4 py-3 rounded-lg font-body-md font-semibold hover:bg-secondary/90 transition-colors" href="contact.html">
+        Get a Quote
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="flex-grow">
+
+<!-- Hero Section -->
+<section class="relative bg-road-navy text-white py-24 lg:py-32 overflow-hidden">
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<div class="w-full h-full bg-cover bg-center" data-alt="A sophisticated digital pattern of interconnecting nodes and glowing lines across a dark navy canvas, representing a global telematics network. Soft blue pulses travel along the lines, creating a sense of constant data transmission and high-tech security. The aesthetic is clean, professional, and suggests infinite scalability and precision." style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAvSeRD1s0J1q-di6YfcmQehQliIyy-kEC1ev7hZ_1k-sjW5xyZ7VxicOXJeqJRjbGL_7D8C45wcM8gb2PQinVm3ry5eYVIuWAs2nuAvMisxfiFc6FM9hNcjezNYIH-E-sjcepufqeM11gEqrFpWhL6JcH2f_009r9YxPvhRvTmHVZppn1MiHG6ntorbIxBzXAjBBB_F8250h0QdHhMt73BXGuJt_Hwa3cIXL7uqZZfs3auaN9LhrKDRye8R-X515guDyn0OkW_KKU&quot;);"></div>
+</div>
+<div class="max-w-container-max mx-auto px-gutter relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-6">
+<span class="inline-block py-1 px-3 rounded-full bg-secondary text-white font-label-sm text-label-sm uppercase tracking-wider">About Secure Drive</span>
+<h1 class="font-display-lg text-display-lg lg:text-6xl text-white">Pioneering the Future of Fleet Intelligence</h1>
+<p class="font-body-lg text-body-lg text-blue-100 max-w-xl">
+                        Secure Drive is a global leader in intelligent transportation systems, delivering high-fidelity telematics and AI-driven safety solutions for modern fleets.
+                    </p>
+</div>
+<div class="hidden lg:block">
+<div class="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+<img alt="Fleet surveillance interface" class="w-full aspect-[1.79] object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLtqdCKBvTN-2dnk5WCEfmnBcVfy7_EvTdLqWM6OT6RD_DLeUL6s9n7ok27mLSALlBJZrCRwEHBRETe0YQocOJix87v6VvunDtm5mQg_kyoyLB-MiJfzMJMJI9sLK0pTWhsmiWCRbeZ-hKUP5_zalekCKbE3VTC_pOkdyvUsJvj2KY2XP4IZYs-THqzulR_LWyRZvTXqXL0uiZ9Nvu74ggJ-XkkN3VKL0bFNA-JVb1WKAoRHz64BgDLTcdc">
+<div class="absolute inset-0 bg-gradient-to-t from-road-navy/60 to-transparent"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Mission Statement -->
+<section class="bg-surface py-20 border-b border-outline-variant/30">
+<div class="max-w-3xl mx-auto px-gutter text-center space-y-8 bg-surface-container-low rounded-xl p-10 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-5xl" style="font-variation-settings: &quot;FILL&quot; 1;">rocket_launch</span>
+<h2 class="font-headline-lg text-headline-lg text-road-navy">Our Mission</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    "To empower the global transport industry with real-time insights, ensuring every journey is safe, efficient, and secure."
+                </p>
+</div>
+</section>
+<!-- Our Story / Bento Grid Layout -->
+<section class="py-24 bg-primary-container">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid lg:grid-cols-12 gap-8">
+<!-- Text Content -->
+<div class="lg:col-span-7 flex flex-col justify-center space-y-8">
+<h2 class="font-headline-lg text-headline-lg text-white">The Vision Behind Secure Drive</h2>
+<div class="prose prose-lg text-white font-body-md space-y-6">
+<p class="">
+                                Founded at the intersection of logistics expertise and software engineering, Secure Drive started with a singular vision: to revolutionize how fleets are managed through the lens of advanced DVR and AI technology.
+                            </p>
+<p class="">
+                                What began as a specialized project for high-risk heavy transport has evolved into an industry-standard ecosystem. We recognized early that data without context was just noise. By integrating sophisticated video analytics with traditional telematics, we provided the "eyes" to the data, giving fleet managers unprecedented clarity into driver behavior and environmental risks.
+                            </p>
+<p class="">
+                                Today, we are a trusted partner for the construction, logistics, and public transport sectors, protecting thousands of drivers and assets across the globe with hardware that's as rugged as the environments it operates in.
+                            </p>
+</div>
+</div>
+<!-- Image / Bento Side -->
+<div class="lg:col-span-5 relative min-h-[300px] rounded-xl overflow-hidden shadow-lg border border-outline-variant/20">
+<img alt="Construction truck with telematics" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLuQzP8G9ay63LYuV5jCW3xSASz6S5XJi4UYln0jqFBSarPVyfXAjw7bPO0Zl2OlkE5hqoLJ4IAge0nmOa8T2lgL_pb1KAQLJvVheVQUSyRf4kgloxSwa_VcPtq9d4lMzLMa833HKdRsQCBpObTs7YisTXQk0mr7NffqBvHpKOakxl3M3Fkm4HiCLgHvKu94LcnBH9CvOLHLKr88MNe-rbr-lqUdK4JZVyBmUKBY8vG6P_9V4oZAVwdeQk8">
+</div>
+</div>
+</div>
+</section>
+<!-- Key Pillars -->
+<section class="py-24 bg-surface">
+<div class="max-w-container-max mx-auto px-gutter text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-road-navy mb-4">Our Core Pillars</h2>
+<div class="w-24 h-1 bg-secondary mx-auto"></div><div class="w-16 h-1 bg-road-navy/20 mx-auto mt-2"></div>
+</div>
+<div class="max-w-container-max mx-auto px-gutter grid md:grid-cols-3 gap-8">
+<!-- Pillar 1 -->
+<div class="p-10 bg-white border border-outline-variant/30 rounded-lg hover:shadow-lg transition-shadow duration-300 group">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-secondary group-hover:text-white transition-colors text-3xl">psychology</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-road-navy mb-4">Innovation</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                        Leading the way with AI-powered ADAS (Advanced Driver Assistance Systems) and DSM (Driver State Monitoring) technologies that think as fast as your drivers react.
+                    </p>
+</div>
+<!-- Pillar 2 -->
+<div class="p-10 bg-white border border-outline-variant/30 rounded-lg hover:shadow-lg transition-shadow duration-300 group">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-secondary group-hover:text-white transition-colors text-3xl">verified</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-road-navy mb-4">Reliability</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                        Our enterprise-grade hardware and cloud infrastructure maintain 99.9% uptime, ensuring you never lose sight of your assets when it matters most.
+                    </p>
+</div>
+<!-- Pillar 3 -->
+<div class="p-10 bg-white border border-outline-variant/30 rounded-lg hover:shadow-lg transition-shadow duration-300 group">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-secondary group-hover:text-white transition-colors text-3xl">gavel</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-road-navy mb-4">Safety</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                        Dedicated to reducing road incidents and protecting drivers through proactive coaching tools and definitive evidentiary video records.
+                    </p>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-20 bg-primary-container relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[300px] text-white">router</span>
+</div>
+<div class="max-w-container-max mx-auto px-gutter flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
+<div class="text-white">
+<h2 class="font-headline-lg text-headline-lg mb-2">Ready to secure your fleet?</h2>
+<p class="text-on-primary-container text-body-lg">Get in touch with our specialist team for a custom solution.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-white/10 text-white border border-white/30 px-8 py-4 rounded-lg font-headline-md hover:bg-white/20 transition-all hover:brightness-110 duration-300">Contact Sales</button>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-road-navy text-white pt-20 pb-10 border-t border-outline-variant/10">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 md:gap-12 px-margin-desktop max-w-container-max mx-auto mb-16">
+    <!-- Company Column -->
+    <div class="col-span-1 sm:col-span-2 md:col-span-4">
+      <div class="flex items-center gap-3 mb-6">
+        <img alt="Secure Drive Footer Logo" class="h-10 mb-2 brightness-0 invert" src="logo_transparent.png">
+        <span class="text-headline-md font-headline-md font-bold text-white">SECURE DRIVE</span>
+      </div>
+      <p class="text-slate-400 text-body-md mb-6 leading-relaxed font-light">
+        Pioneering the future of vehicle safety through state-of-the-art telematics and AI-driven monitoring solutions.
+      </p>
+      <div class="flex gap-4">
+        <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-road-navy hover:border-white transition-all duration-300" href="#" aria-label="Website">
+          <span class="material-symbols-outlined">public</span>
+        </a>
+        <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-road-navy hover:border-white transition-all duration-300" href="#" aria-label="Social">
+          <span class="material-symbols-outlined">groups</span>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Solutions Column -->
+    <div class="col-span-1 md:col-span-2 md:col-start-6">
+      <h4 class="text-xs font-bold uppercase tracking-widest text-slate-200 border-l-2 border-secondary pl-4 mb-6">Solutions</h4>
+      <ul class="space-y-3.5 text-slate-400 text-body-md">
+        <li><a class="hover:text-white transition-colors duration-200 underline-offset-4 hover:underline" href="truck.html">Truck &amp; Logistics</a></li>
+        <li><a class="hover:text-white transition-colors duration-200 underline-offset-4 hover:underline" href="taxi.html">Taxi Fleet Solutions</a></li>
+        <li><a class="hover:text-white transition-colors duration-200 underline-offset-4 hover:underline" href="bus.html">Public Transport Bus</a></li>
+      </ul>
+    </div>
+    
+    <!-- Quick Links Column -->
+    <div class="col-span-1 md:col-span-2">
+      <h4 class="text-xs font-bold uppercase tracking-widest text-slate-200 border-l-2 border-secondary pl-4 mb-6">Quick Links</h4>
+      <ul class="space-y-3.5 text-slate-400 text-body-md">
+        <li><a class="hover:text-white transition-colors duration-200 underline-offset-4 hover:underline" href="index.html">Home</a></li>
+        <li><a class="hover:text-white transition-colors duration-200 underline-offset-4 hover:underline" href="about.html">About Us</a></li>
+        <li><a class="hover:text-white transition-colors duration-200 underline-offset-4 hover:underline" href="ai.html">AI Technology</a></li>
+        <li><a class="hover:text-white transition-colors duration-200 underline-offset-4 hover:underline" href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info Column -->
+    <div class="col-span-1 sm:col-span-2 md:col-span-3">
+      <h4 class="text-xs font-bold uppercase tracking-widest text-slate-200 border-l-2 border-secondary pl-4 mb-6">Contact Info</h4>
+      <ul class="space-y-4 text-slate-400 text-body-md">
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-secondary mt-0.5 text-xl shrink-0">location_on</span>
+          <span class="leading-relaxed">JRV3+RG8, Industrial Area, Rau,<br>Indore, Madhya Pradesh 453331</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary text-xl shrink-0">call</span>
+          <a class="hover:text-white transition-colors duration-200" href="tel:+917304446900">+91 73044 46900</a>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary text-xl shrink-0">mail</span>
+          <a class="hover:text-white transition-colors duration-200 underline-offset-4 hover:underline" href="mailto:info@mediavisioninfo.com">info@mediavisioninfo.com</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="border-t border-white/10 pt-10 px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <p class="text-label-sm font-label-sm text-slate-500">
+      &copy; 2026 Secure Drive Private Limited. All rights reserved.
+    </p>
+    <div class="flex gap-6 text-label-sm font-label-sm text-slate-500">
+      <a class="hover:text-white transition-colors duration-200" href="#">Privacy Policy</a>
+      <a class="hover:text-white transition-colors duration-200" href="#">Terms of Service</a>
+      <a class="hover:text-white transition-colors duration-200" href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
